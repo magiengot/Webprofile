@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Professional portfolio of MAGI LCMNT - President of Web Developers Guild 2.0, showcasing skills, projects, and experience in modern web development.">
+    <meta name="keywords" content="web developer, portfolio, PHP, JavaScript, web design, full stack developer, MAGI LCMNT">
+    <meta name="author" content="MAGI LCMNT">
+    <meta name="theme-color" content="#6366f1">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="MAGI LCMNT - Web Developer Portfolio">
+    <meta property="og:description" content="Professional portfolio showcasing web development projects and skills">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MAGI LCMNT - Web Developer Portfolio">
+    <meta name="twitter:description" content="Professional portfolio showcasing web development projects and skills">
+    
+    <title>MAGI LCMNT - Web Developer Portfolio</title>
+    
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fonts with display swap for better performance -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Inline Critical CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Modern Navigation -->
+    <nav class="navbar frosted-nav">
+        <div class="nav-container">
+            <div class="nav-brand">My Portfolio</div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#gallery-section" class="nav-link">Gallery</a>
+                
+                <!-- Theme Toggle in Header -->
+                <button id="themeToggle" class="theme-toggle-header ripple glow-on-hover" aria-label="Toggle theme">
+                    <i class="fas fa-moon theme-icon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container glass-card">
+        <header class="profile-header">
+            <img id="avatar" src="" alt="Profile Picture" class="avatar">
+            <h1 id="name" class="gradient-text-animated"></h1>
+            <p id="title" class="title"></p>
+            <p id="tagline" class="tagline"></p>
+            <p id="bio" class="bio"></p>
+            <div class="contact">
+                <span id="email"></span>
+                <span id="phone"></span>
+                <span id="location"></span>
+            </div>
+            <div id="social" class="social-links"></div>
+        </header>
+
+        <section class="about-section" id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p id="aboutDescription"></p>
+                    <div class="about-details">
+                        <div class="detail-group">
+                            <h3>Interests</h3>
+                            <div id="interests" class="tags-container"></div>
+                        </div>
+                        <div class="detail-group">
+                            <h3>Languages</h3>
+                            <div id="languages" class="tags-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="skills-section" id="skills">
+            <h2>Skills & Expertise</h2>
+            <div id="skills" class="skills-grid"></div>
+        </section>
+
+        <section class="education-section" id="education">
+            <h2>Education</h2>
+            <div id="education" class="timeline"></div>
+        </section>
+
+        <section class="certifications-section" id="certifications">
+            <h2>Certifications</h2>
+            <div id="certifications" class="certifications-grid"></div>
+        </section>
+
+        <section class="experience-section" id="experience">
+            <h2>Work Experience</h2>
+            <div id="experience" class="timeline"></div>
+        </section>
+
+        <section class="projects-section" id="projects">
+            <h2>Featured Projects</h2>
+            <div class="projects-carousel">
+                <button class="carousel-btn carousel-prev-projects" aria-label="Previous">
+                    <span>‹</span>
+                </button>
+                <div class="carousel-container-projects">
+                    <div id="projects" class="carousel-track-projects"></div>
+                </div>
+                <button class="carousel-btn carousel-next-projects" aria-label="Next">
+                    <span>›</span>
+                </button>
+            </div>
+            <div class="carousel-dots-projects" id="carouselDotsProjects"></div>
+        </section>
+
+        <section class="testimonials-section" id="testimonials">
+            <h2>Testimonials</h2>
+            <div id="testimonials" class="testimonials-slider"></div>
+        </section>
+
+        <section class="gallery-section" id="gallery-section">
+            <h2>Gallery</h2>
+            <div class="gallery-carousel">
+                <button class="carousel-btn carousel-prev" aria-label="Previous">
+                    <span>‹</span>
+                </button>
+                <div class="carousel-container">
+                    <div id="gallery" class="carousel-track"></div>
+                </div>
+                <button class="carousel-btn carousel-next" aria-label="Next">
+                    <span>›</span>
+                </button>
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <div class="gallery-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="..">Category 1</button>
+                <button class="filter-btn" data-filter="//">Category 2</button>
+                <button class="filter-btn" data-filter="--">Category 3</button>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <div class="footer-contact">
+                        <p id="footerEmail"></p>
+                        <p id="footerPhone"></p>
+                        <p id="footerLocation"></p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Me</h3>
+                    <div class="footer-social" id="footerSocial"></div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="currentYear"></span> <span id="footerName">MAGI LCMNT</span>. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Embedded Profile Data -->
+    <script>
+        const profileData = {
+            "personal": {
+                "name": "MAGI LCMNT",
+                "title": "President of Web Developers Guild 2.0",
+                "tagline": "Building the future, one line of code at a time",
+                "email": "magiengot@gmail.com",
+                "phone": "09530575117",
+                "location": "Aparri, Cagayan",
+                "bio": "A passionate developer creating modern web experiences.",
+                "avatar": "assets/img/uploads/69e5dc5e6a3e5_1776671838.jpg"
+            },
+            "social": {
+                "github": "https://github.com/Lacamiento-janpaul",
+                "linkedin": "https://linkedin.com",
+                "twitter": "https://twitter.com/",
+                "website": "https://www.facebook.com/magilcmnt",
+                "instagram": "https://instagram.com/magilcmnt"
+            },
+            "about": {
+                "description": "I'm a passionate web developer with expertise in creating modern, responsive web applications. I love turning complex problems into simple, beautiful solutions.",
+                "interests": ["Web Development", "UI/UX Design", "Open Source", "Photography"],
+                "languages": ["English", "Tagalog"]
+            },
+            "education": [
+                {
+                    "degree": "Bachelor of Science in Computer Science",
+                    "school": "Cagayan State University - Aparri campus",
+                    "period": "since 2023",
+                    "description": "Focused on software engineering and web technologies",
+                    "gpa": "confidential"
+                }
+            ],
+            "certifications": [
+                {
+                    "name": "Best Specialized Organization (Campus-Wide)",
+                    "issuer": "Cagayan State University",
+                    "date": "2026",
+                    "credentialId": "",
+                    "image": ""
+                }
+            ],
+            "skills": [
+                {"name": "PHP", "level": 90, "category": "Backend"},
+                {"name": "HTML/CSS", "level": 95, "category": "Frontend"},
+                {"name": "MySQL", "level": 80, "category": "Database"},
+                {"name": "Laravel", "level": 70, "category": "Backend"}
+            ],
+            "experience": [
+                {
+                    "title": "President",
+                    "company": "Web Developers' Guild 2.0",
+                    "period": "2024 - Present",
+                    "description": "WDG2.0 is a specialized organization in College of Information and Computing Sciences",
+                    "achievements": ["Best in specialized organization SY:2025-2026"]
+                }
+            ],
+            "projects": [
+                {
+                    "name": "Content Management System",
+                    "description": "build using pure native php but its not yet deploy.",
+                    "image": "assets/img/placeholder.svg",
+                    "link": "https://example.com",
+                    "technologies": ["PHP", "MySQL", "JavaScript"]
+                },
+                {
+                    "name": "Product Management System",
+                    "description": "build using pure native php but its not yet deploy.",
+                    "image": "assets/img/placeholder.svg",
+                    "link": "https://example.com",
+                    "technologies": ["PHP", "MySQL"]
+                },
+                {
+                    "name": "Coast Guard Cagayan Boat Tracker",
+                    "description": "build using laravel but its not yet deploy.",
+                    "image": "assets/img/placeholder.svg",
+                    "link": "https://example.com",
+                    "technologies": ["Laravel", "MySQL", "JavaScript"]
+                },
+                {
+                    "name": "Other projects",
+                    "description": "networking devices, microsoft productivity tools and etc.",
+                    "image": "assets/img/placeholder.svg",
+                    "link": "https://example.com",
+                    "technologies": []
+                }
+            ],
+            "testimonials": [
+                {
+                    "name": "CICS Student and Cics faculty",
+                    "position": "---",
+                    "text": "bat daw perfect gawa ko. nahihirapan daw sila mag idefense.",
+                    "avatar": "assets/img/avatar-placeholder.svg",
+                    "rating": 5
+                }
+            ],
+            "gallery": [
+                {
+                    "title": "Gallery Item",
+                    "image": "assets/img/uploads/69e5e16918d0e_1776673129.jpg",
+                    "category": ".."
+                },
+                {
+                    "title": "Gallery Item",
+                    "image": "assets/img/uploads/69e5e17f75929_1776673151.jpg",
+                    "category": "//"
+                },
+                {
+                    "title": "Gallery Item",
+                    "image": "assets/img/uploads/69e5f8e8d0318_1776679144.jpg",
+                    "category": "--"
+                }
+            ]
+        };
+    </script>
+
+    <!-- JavaScript Files -->
+    <script src="js/static-app.js"></script>
+</body>
+</html>
